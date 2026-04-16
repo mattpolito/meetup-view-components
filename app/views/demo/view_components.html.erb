@@ -1,0 +1,46 @@
+<% content_for :title, "RubyJax · ViewComponent demo" %>
+
+<div class="w-full max-w-3xl space-y-10">
+  <%= render "demo_nav", current: :view_components %>
+
+  <header class="space-y-3">
+    <p class="text-sm font-medium uppercase tracking-wide text-rose-700 dark:text-rose-300">ViewComponent</p>
+    <h1 class="text-3xl font-bold text-slate-900 dark:text-slate-50">ERB-backed components</h1>
+    <p class="text-lg text-slate-600 dark:text-slate-300">
+      Each component is a Ruby class in <code class="rounded bg-slate-100 px-1.5 py-0.5 text-sm dark:bg-slate-800">app/view_components</code> with a matching
+      <code class="rounded bg-slate-100 px-1.5 py-0.5 text-sm dark:bg-slate-800">.html.erb</code> template.
+    </p>
+  </header>
+
+  <section class="space-y-4" aria-labelledby="vc-examples">
+    <h2 id="vc-examples" class="sr-only">Examples</h2>
+
+    <div>
+      <h3 class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">CardComponent</h3>
+      <%= render CardComponent.new(
+            title: "Why components?",
+            body: "Smaller surfaces, easier tests, and clearer boundaries than giant templates."
+          ) %>
+    </div>
+
+    <div>
+      <h3 class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">BadgeComponent</h3>
+      <div class="flex flex-wrap gap-2">
+        <%= render BadgeComponent.new(label: "Ruby", variant: :ruby) %>
+        <%= render BadgeComponent.new(label: "Hotwire", variant: :hotwire) %>
+        <%= render BadgeComponent.new(label: "Jacksonville", variant: :neutral) %>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">MeetupEventComponent</h3>
+      <ul class="list-none space-y-3 p-0">
+        <%= render MeetupEventComponent.new(
+              name: "RubyJax — ViewComponent & Phlex",
+              starts_at: @next_meetup,
+              location: "Coastal Coworking · Jacksonville, FL"
+            ) %>
+      </ul>
+    </div>
+  </section>
+</div>
