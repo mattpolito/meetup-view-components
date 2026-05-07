@@ -67,5 +67,5 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "view_component", "~> 4.6"
+gem "view_component", "~> 4.9"
 gem "phlex-rails", "~> 2.4"
